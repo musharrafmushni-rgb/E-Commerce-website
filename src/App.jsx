@@ -1,41 +1,32 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { UserProvider } from './context/UserContext'; // <-- இதைச் சேர்க்கவும்
-import { StudentProvider } from './context/StudentContext';
+import { ThemeProvider } from './context/ThemeContext';
+import { CartProvider } from './context/CartContext';
 import Navbar from './components/Navbar';
-import Sidebar from './components/Sidebar';
-import Dashboard from './pages/Dashboard';
-import Students from './pages/Students';
-import AddStudent from './pages/AddStudent';
-import Attendance from './pages/Attendance';
-import Reports from './pages/Reports';
-import { Profile, Settings } from './pages/Profile';
+import Home from './pages/Home';
+import Products from './pages/Products';
+import ProductDetails from './pages/ProductDetails';
+import Cart from './pages/Cart';
+import Checkout from './pages/Checkout';
+import Profile from './pages/Profile';
 
 function App() {
   return (
-    <UserProvider> {/* <-- இதைச் சேர்க்கவும் */}
-      <StudentProvider>
+    <ThemeProvider>
+      <CartProvider>
         <BrowserRouter>
-          <div className="flex flex-col min-h-screen">
-            <Navbar />
-            <div className="flex flex-1">
-              <Sidebar />
-              <main className="flex-1">
-                <Routes>
-                  <Route path="/" element={<Dashboard />} />
-                  <Route path="/students" element={<Students />} />
-                  <Route path="/add-student" element={<AddStudent />} />
-                  <Route path="/attendance" element={<Attendance />} />
-                  <Route path="/reports" element={<Reports />} />
-                  <Route path="/profile" element={<Profile />} />
-                  <Route path="/settings" element={<Settings />} />
-                </Routes>
-              </main>
-            </div>
-          </div>
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/product/:id" element={<ProductDetails />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/profile" element={<Profile />} />
+          </Routes>
         </BrowserRouter>
-      </StudentProvider>
-    </UserProvider>
+      </CartProvider>
+    </ThemeProvider>
   );
 }
 

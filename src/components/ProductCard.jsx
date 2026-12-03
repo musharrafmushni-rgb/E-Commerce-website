@@ -1,26 +1,49 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
 import { useTheme } from '../context/ThemeContext';
 
-const EmployeeCard = ({ employee }) => {
+const ProductCard = ({ product }) => {
+  const { addToCart, toggleWishlist, wishlist } = useCart();
   const { theme } = useTheme();
+  const isWishlisted = wishlist.find(item => item.id === product.id);
+
+  // Generate Stars
+  const renderStars = (rating) => {
+    const stars = [];
+    for (let i = 1; i <= 5; i++) {
+      if (i <= Math.floor(rating)) stars.push(<i key={i} className="fa-solid fa-star text-yellow-400"></i>);
+      else if (i === Math.ceil(rating)) stars.push(<i key={i} className="fa-solid fa-star-half-stroke text-yellow-400"></i>);
+      else stars.push(<i key={i} className="fa-regular fa-star text-gray-300"></i>);
+    }
+    return stars;
+  };
 
   return (
-    <div className={`p-5 rounded-2xl shadow-md border transition ${theme === 'dark' ? 'bg-gray-800 border-gray-700 text-white' : 'bg-white border-gray-100 text-gray-800'}`}>
-      <div className="flex items-center gap-4 mb-4">
-        <img src={employee.image} alt={employee.name} className="w-12 h-12 rounded-full" />
-        <div>
-          <h3 className="font-bold">{employee.name}</h3>
-          <p className="text-sm text-indigo-500">{employee.designation}</p>
+    <div className={`rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}`}>
+      <Link to={`/product/${product.id}`} className="block relative overflow-hidden">
+        <img src={product.thumbnail} alt={product.title} className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500" />
+      </Link>
+      <div className="p-4">
+        <div className="flex justify-between items-start mb-1">
+          <h3 className={`font-semibold truncate ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>{product.title}</h3>
+          <button onClick={() => toggleWishlist(product)} className={`${isWishlisted ? 'text-red-500' : 'text-gray-400'} hover:text-red-500`}>
+            <i className={`${isWishlisted ? 'fa-solid' : 'fa-regular'} fa-heart`}></i>
+          </button>
+        </div>
+        <div className="flex items-center gap-1 mb-2">
+          {renderStars(product.rating)}
+          <span className="text-xs text-gray-500 ml-1">{product.rating}</span>
+        </div>
+        <div className="flex justify-between items-center mt-3">
+          <p className={`text-lg font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>${product.price}</p>
+          <button onClick={() => addToCart(product)} className="bg-indigo-600 text-white px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-indigo-700 transition">
+            Add to Cart
+          </button>
         </div>
       </div>
-      <p className="text-sm mb-1"><strong>Dept:</strong> {employee.department}</p>
-      <p className="text-sm mb-1"><strong>Email:</strong> {employee.email}</p>
-      <p className="text-sm mb-4"><strong>Phone:</strong> {employee.phone}</p>
-      <span className={`px-3 py-1 rounded-full text-xs font-bold ${employee.status === 'Active' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}`}>
-        {employee.status}
-      </span>
     </div>
   );
 };
 
-export default EmployeeCard;
+export default ProductCard;
